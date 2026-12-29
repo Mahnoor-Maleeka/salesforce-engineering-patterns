@@ -1,0 +1,61 @@
+<template>
+    <lightning-card title={title} icon-name="standard:record">
+        <div slot="actions">
+            <lightning-button
+                variant="brand"
+                label={actionLabel}
+                disabled={isActionDisabled}
+                onclick={handleBulkAction}
+            ></lightning-button>
+        </div>
+
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <div class="slds-grid slds-wrap slds-gutters_small slds-m-bottom_small toolbar">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-input
+                        type="search"
+                        label="Search records"
+                        placeholder="Filter by name or reference"
+                        value={searchTerm}
+                        onchange={handleSearchChange}
+                    ></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-combobox
+                        label="Status"
+                        value={statusFilter}
+                        options={statusOptions}
+                        onchange={handleStatusChange}
+                    ></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-6 slds-align-bottom">
+                    <p class="slds-text-body_small slds-text-color_weak selected-note">
+                        {selectedCount} selected
+                    </p>
+                </div>
+            </div>
+
+            <template lwc:if={isLoading}>
+                <div class="state-box">
+                    <lightning-spinner alternative-text="Loading records" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:elseif={hasRows}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={filteredRows}
+                    columns={columns}
+                    selected-rows={selectedIds}
+                    onrowselection={handleRowSelection}
+                ></lightning-datatable>
+            </template>
+
+            <template lwc:else>
+                <div class="state-box slds-text-color_weak">
+                    No records match the current filters.
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
