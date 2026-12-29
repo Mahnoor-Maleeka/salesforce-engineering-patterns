@@ -1,0 +1,17 @@
+.toolbar {
+    align-items: flex-end;
+}
+
+.selected-note {
+    padding-bottom: 0.45rem;
+}
+
+.state-box {
+    position: relative;
+    min-height: 6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed #d8dde6;
+    border-radius: 0.25rem;
+}
